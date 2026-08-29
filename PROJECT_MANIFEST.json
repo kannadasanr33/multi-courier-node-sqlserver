@@ -1,0 +1,18 @@
+{
+  "project": "multi-courier-node-sqlserver",
+  "stack": [
+    "Node.js",
+    "TypeScript",
+    "Express",
+    "Microsoft SQL Server",
+    "Axios",
+    "Zod",
+    "Pino"
+  ],
+  "couriers": [
+    "mockcourier",
+    "urbanebolt"
+  ],
+  "assignment_source": "Backend Developer KD.pdf",
+  "note": "UrbaneBolt exact provider contract was not present in the supplied PDF; endpoint paths and mapping are isolated/configurable."
+}

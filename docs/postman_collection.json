@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Multi Courier Node SQL Server",
+    "_postman_id": "9a5f9f70-2e44-4fd7-b7df-5f1f6a8c7d11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:3000"},
+    {"key": "orderId", "value": "ORDER-1001"},
+    {"key": "batchId", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{baseUrl}}/health"}
+    },
+    {
+      "name": "Couriers",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/couriers"}
+    },
+    {
+      "name": "Create Order - MockCourier",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"courier_partner\":\"mockcourier\",\"order_id\":\"{{orderId}}\",\"weight\":1.5,\"payment_mode\":\"COD\",\"collectable_value\":500,\"declared_value\":500,\"item_description\":\"Electronics\",\"service_type\":\"STANDARD\",\"dimensions\":{\"height\":10,\"length\":15,\"breadth\":10},\"consignee\":{\"name\":\"John Doe\",\"address\":\"123 Main Street\",\"city\":\"Chennai\",\"state\":\"Tamil Nadu\",\"pincode\":\"600001\",\"mobile\":\"9876543210\",\"email\":\"john@example.com\"},\"shipper\":{\"name\":\"Acme Corp\",\"address\":\"456 Industrial Area\",\"city\":\"Chennai\",\"state\":\"Tamil Nadu\",\"pincode\":\"600002\",\"mobile\":\"9876543211\"}}"},
+        "url": "{{baseUrl}}/api/v1/orders"
+      }
+    },
+    {
+      "name": "Track Order",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/track"}
+    },
+    {
+      "name": "Cancel Order",
+      "request": {"method": "POST", "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/cancel"}
+    },
+    {
+      "name": "Bulk Create",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"orders\":[{\"courier_partner\":\"mockcourier\",\"order_id\":\"BULK-001\",\"weight\":1,\"payment_mode\":\"COD\",\"collectable_value\":100,\"declared_value\":100,\"item_description\":\"Item 1\",\"service_type\":\"STANDARD\",\"dimensions\":{\"height\":1,\"length\":2,\"breadth\":3},\"consignee\":{\"name\":\"A\",\"address\":\"X\",\"city\":\"Chennai\",\"state\":\"TN\",\"pincode\":\"600001\",\"mobile\":\"9876543210\"},\"shipper\":{\"name\":\"B\",\"address\":\"Y\",\"city\":\"Chennai\",\"state\":\"TN\",\"pincode\":\"600002\",\"mobile\":\"9876543211\"}},{\"courier_partner\":\"mockcourier\",\"order_id\":\"BULK-002\",\"weight\":2,\"payment_mode\":\"PREPAID\",\"collectable_value\":0,\"declared_value\":200,\"item_description\":\"Item 2\",\"service_type\":\"STANDARD\",\"dimensions\":{\"height\":2,\"length\":3,\"breadth\":4},\"consignee\":{\"name\":\"C\",\"address\":\"X\",\"city\":\"Chennai\",\"state\":\"TN\",\"pincode\":\"600001\",\"mobile\":\"9876543210\"},\"shipper\":{\"name\":\"D\",\"address\":\"Y\",\"city\":\"Chennai\",\"state\":\"TN\",\"pincode\":\"600002\",\"mobile\":\"9876543211\"}}]}"},
+        "url": "{{baseUrl}}/api/v1/orders/bulk"
+      }
+    },
+    {
+      "name": "Get Batch",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/batches/{{batchId}}"}
+    }
+  ]
+}
